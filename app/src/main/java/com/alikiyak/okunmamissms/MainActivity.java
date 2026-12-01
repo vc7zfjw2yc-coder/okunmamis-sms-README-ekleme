@@ -109,7 +109,8 @@ public class MainActivity extends Activity {
             showPermissionNeeded();
             requestPermissions(new String[]{
                     Manifest.permission.READ_SMS,
-                    Manifest.permission.READ_CONTACTS}, REQ_PERMS);
+                    Manifest.permission.READ_CONTACTS,
+                    Manifest.permission.RECEIVE_SMS}, REQ_PERMS);
         }
     }
 
@@ -145,7 +146,14 @@ public class MainActivity extends Activity {
         listArea.addView(settings, lp);
     }
 
+    @Override
+    protected void onPause() {
+        super.onPause();
+        UnreadWidget.updateAll(this);
+    }
+
     private void load() {
+        UnreadWidget.updateAll(this);
         listArea.removeAllViews();
         LinkedHashMap<String, List<Sms>> bySender = new LinkedHashMap<>();
         int total = 0;
