@@ -90,7 +90,7 @@ public class MainActivity extends Activity {
                 LinearLayout.LayoutParams.MATCH_PARENT, 0, 1f));
 
         TextView credit = new TextView(this);
-        credit.setText("Design: Ali Kıyak");
+        credit.setText("Yönetici: Ali Kıyak");
         credit.setTextColor(SUB);
         credit.setTextSize(12);
         credit.setGravity(Gravity.CENTER);
